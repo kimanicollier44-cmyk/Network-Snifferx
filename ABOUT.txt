@@ -1,0 +1,1 @@
+Network-SnifferX is the national and international network sniff-audit bot: it connects to a synthetic home lab, sniffs 12 synthetic networks across 8 regions, merges the full WiFiAuditX stack - beacon, handshake, rogue, triangulation, hardening - with Gmail, YouTube and iPhone channels, Gemini Pro thinking and a sha256-sealed ledger. Pure stdlib 📡
