@@ -58,6 +58,17 @@ def test_channels_never_live():
     assert ch["all_live"] is False and ch["credentials_stored"] is False
 
 
+def test_internet_door_off_without_signin(monkeypatch):
+    monkeypatch.delenv("GOOGLE_ACCESS_TOKEN", raising=False)
+    import internet_door as ID
+    st = ID.door_status()
+    assert st["door"] == "OFF" and st["token_stored"] is False
+    assert st["providers"] == ["gmail", "youtube"]
+    chk = ID.sign_in_check("gmail")
+    assert chk["live_calls"] == 0 and chk["connected"] is False
+    assert ID.sign_in_check("youtube")["door"] == "OFF"
+
+
 def test_ledger_seals_only_on_proceed():
     clean = {"targets": 3, "rogue_suspects": 0, "finding_count": 0,
              "regions_covered": ["US"]}

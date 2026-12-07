@@ -9,6 +9,7 @@ import engine as E
 import gates as G
 import gemini_door as GD
 import google_flow as GF
+import internet_door as ID
 from data import HARDENING_GOOD, HARDENING_WEAK
 from wifi_beacon import analyse
 from wifi_handshake import build_handshake, validate_handshake
@@ -45,10 +46,16 @@ def m_rf(a):
 def m_channels(a): _p(CH.channel_report())
 def m_gmail(a):
     s = E.sniff_scan()
-    _p(CH.draft_report_email(s))
+    _p({"draft": CH.draft_report_email(s),
+        "sign_in_check": ID.sign_in_check("gmail")})
 def m_youtube(a):
     plan = GF.merged_plan()
-    _p({"channel": CH.CHANNELS[1], "flow_plan": plan})
+    _p({"channel": CH.CHANNELS[1], "flow_plan": plan,
+        "sign_in_check": ID.sign_in_check("youtube")})
+def m_internet(a):
+    _p({"door": ID.door_status(),
+        "gmail": ID.sign_in_check("gmail"),
+        "youtube": ID.sign_in_check("youtube")})
 def m_iphone(a): _p({"channel": CH.CHANNELS[2], "home": E.connect_home()})
 def m_council(a):
     s = E.sniff_scan()
@@ -72,6 +79,7 @@ DISPATCH = {
     "handshake": m_handshake, "beacon": m_beacon, "rogue": m_rogue,
     "triangulate": m_triangulate, "hardening": m_hardening, "rf": m_rf,
     "channels": m_channels, "gmail": m_gmail, "youtube": m_youtube,
+    "internet": m_internet,
     "iphone": m_iphone, "council": m_council, "gemini": m_gemini,
     "flow": m_flow, "gates": m_gates, "ledger": m_ledger,
 }

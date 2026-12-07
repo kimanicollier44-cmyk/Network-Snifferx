@@ -8,6 +8,8 @@ is HOLD-gated and needs Darion's explicit approval per action.
 """
 from __future__ import annotations
 
+import internet_door as ID
+
 CHANNELS = [
     {"id": "gmail", "name": "Gmail", "role": "scan report delivery channel",
      "direction": "outbound report (draft only)", "live": False,
@@ -32,7 +34,8 @@ HOLD_GATES_EXTRA = {
 def channel_report() -> dict:
     return {"channels": CHANNELS, "channel_count": len(CHANNELS),
             "all_live": False, "live_calls": 0,
-            "credentials_stored": False}
+            "credentials_stored": False,
+            "internet_door": ID.door_status()}
 
 
 def draft_report_email(scan: dict) -> dict:

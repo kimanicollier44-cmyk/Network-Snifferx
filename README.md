@@ -6,12 +6,12 @@
 
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![stdlib](https://img.shields.io/badge/stdlib-only-success)
-![pytest](https://img.shields.io/badge/pytest-8%20passed-brightgreen)
-![checks](https://img.shields.io/badge/checks-20%2F20-brightgreen)
+![pytest](https://img.shields.io/badge/pytest-9%20passed-brightgreen)
+![checks](https://img.shields.io/badge/checks-21%2F21-brightgreen)
 ![live calls](https://img.shields.io/badge/live__calls-0-red)
 ![regions](https://img.shields.io/badge/regions-8-orange)
 ![targets](https://img.shields.io/badge/targets-12-blueviolet)
-![modes](https://img.shields.io/badge/modes-20-informational)
+![modes](https://img.shields.io/badge/modes-21-informational)
 ![HOLD gates](https://img.shields.io/badge/HOLD__gates-21-yellow)
 ![docker](https://img.shields.io/badge/docker-ready-blue)
 ![WiFiAuditX](https://img.shields.io/badge/WiFiAuditX-merged-purple)
@@ -28,7 +28,7 @@
 ![Muse](https://img.shields.io/badge/Claude-advisor-orange)
 ![PBKDF2](https://img.shields.io/badge/PBKDF2-handshake-green)
 ![sha256](https://img.shields.io/badge/sha256-ledger-purple)
-![pytest](https://img.shields.io/badge/pytest-8%20passed-brightgreen)
+![pytest](https://img.shields.io/badge/pytest-9%20passed-brightgreen)
 ![docker](https://img.shields.io/badge/docker-ready-blue)
 
 | Layer 🧩 | Tech 🔧 | Notes 📝 |
@@ -137,7 +137,7 @@ git clone https://github.com/kimanicollier44-cmyk/Network-SnifferX.git
 cd Network-SnifferX
 
 # 2️⃣ Run the self-checks ✅ (no install needed — pure stdlib)
-python3 main.py check            # CHECKS 20/20
+python3 main.py check            # CHECKS 21/21
 
 # 3️⃣ Try the modes 📡
 python3 main.py scan             # full sniff scan (synthetic)
@@ -149,7 +149,7 @@ python3 main.py council          # Gemini Pro decider + Muse advisor
 
 # 4️⃣ Tests 🧪
 pip install pytest
-python3 -m pytest tests -q       # 8 passed
+python3 -m pytest tests -q       # 9 passed
 
 # 5️⃣ Docker 🐳 (optional)
 docker build -t network-snifferx .
@@ -181,6 +181,17 @@ python3 make_cover.py
 | YouTube 🎥 | Walkthrough / findings film — planned via Google Flow Filmmaking | `live_video_generation` HOLD 🛑 |
 | Apple iPhone 📱 | Mobile sniffer client — synthetic scan import from the phone seat | `live_device_pairing` HOLD 🛑 |
 
+## 🌐 Internet connection — Gmail + YouTube sign-in
+
+The **Internet door** (`internet_door.py`) connects Network-SnifferX to the Internet through Darion's own **Google sign-in** 🔐:
+
+- 🔑 Sign in with Google (OAuth) outside the repo, put the access token in `GOOGLE_ACCESS_TOKEN` — the door reads it **at call time only**, never stores it, never logs it
+- 📬 **Gmail check:** `GET gmail.googleapis.com/gmail/v1/users/me/profile` — read-only, confirms who is signed in
+- 🎥 **YouTube check:** `GET googleapis.com/youtube/v3/channels?mine=true` — read-only, confirms the signed-in channel
+- 🔕 **No token = door OFF**, zero network calls, everything else works offline as before
+- 🛑 Sending mail and uploading video stay **HOLD-gated** even with the door ON
+- ⚠️ Status: *live-capable, sign-in-gated / NOT verified-live* — try it with `python3 main.py internet`
+
 ## 🧠 Council — Gemini Pro thinking
 
 ```mermaid
@@ -206,7 +217,7 @@ All 4 flows, plan-only (`rendered=False`, `live_calls=0`): **FlowX** 🌊 (audit
 ```mermaid
 flowchart TD
     A[python3 main.py MODE] --> B{mode == check?}
-    B -->|yes| C[run 20 self-checks ✅]
+    B -->|yes| C[run 21 self-checks ✅]
     B -->|no| D[dispatch to features.py 🎛️]
     C --> E[print CHECKS n/20, exit 0 or 1]
 ```
@@ -234,7 +245,7 @@ flowchart TD
     F --> H[verify_ledger ✅]
 ```
 
-### `features.py` 🎛️ — 20 CLI modes
+### `features.py` 🎛️ — 21 CLI modes
 
 ```mermaid
 flowchart LR
@@ -295,6 +306,16 @@ flowchart TD
     B -->|no| C[door OFF, live_calls=0 🔕]
     B -->|yes| D[generateContent<br/>gemini-2.5-flash 🌐]
     D --> E[text back — tighten-only use]
+```
+
+### `internet_door.py` 🌐 — Gmail + YouTube sign-in door
+
+```mermaid
+flowchart TD
+    A[sign_in_check gmail / youtube] --> B{GOOGLE_ACCESS_TOKEN<br/>present at call time?}
+    B -->|no| C[door OFF, live_calls=0 🔕]
+    B -->|yes| D[read-only check 🌐<br/>Gmail profile / YouTube channels?mine=true]
+    D --> E[connected ✅ — sends nothing, uploads nothing]
 ```
 
 ### `google_flow.py` 🎬 — 4 flows, plan-only
@@ -412,9 +433,9 @@ flowchart TD
 
 ---
 
-## 🖥️ All 20 CLI modes
+## 🖥️ All 21 CLI modes
 
-`home` 🏠 · `regions` 🌍 · `national` 🇺🇸 · `international` 🗺️ · `scan` 📡 · `handshake` 🤝 · `beacon` 📦 · `rogue` 🕵️ · `triangulate` 📍 · `hardening` 🛡️ · `rf` 📶 · `channels` 📬 · `gmail` ✉️ · `youtube` 🎥 · `iphone` 📱 · `council` 🧠 · `gemini` 🚪 · `flow` 🎬 · `gates` 🚧 · `ledger` 🔒 — plus `check` ✅.
+`home` 🏠 · `regions` 🌍 · `national` 🇺🇸 · `international` 🗺️ · `scan` 📡 · `handshake` 🤝 · `beacon` 📦 · `rogue` 🕵️ · `triangulate` 📍 · `hardening` 🛡️ · `rf` 📶 · `channels` 📬 · `gmail` ✉️ · `youtube` 🎥 · `iphone` 📱 · `council` 🧠 · `gemini` 🚪 · `flow` 🎬 · `gates` 🚧 · `ledger` 🔒 · `internet` 🌐 — plus `check` ✅.
 
 ## 🌲 Full project structure tree diagram
 
@@ -423,12 +444,13 @@ Network-SnifferX/ 📡
 ├── 📄 README.md                  # this file — full spec
 ├── 📄 ABOUT.txt                  # exactly 350 characters
 ├── 🐳 Dockerfile                 # python:3.12-slim, runs the checks
-├── 🖥️ main.py                    # CLI entry + 20 self-checks
-├── 🎛️ features.py                # 20 CLI modes (DISPATCH)
+├── 🖥️ main.py                    # CLI entry + 21 self-checks
+├── 🎛️ features.py                # 21 CLI modes (DISPATCH)
 ├── ⚙️ engine.py                  # home connect, sniff scan, rogue location, ledger
 ├── 🗃️ data.py                    # 8 regions, synthetic home lab, 12 targets
 ├── 🧠 council.py                 # Gemini Pro DECIDER + Muse advisor
 ├── 🚪 gemini_door.py             # live Gemini door — key-gated, NOT verified-live
+├── 🌐 internet_door.py           # Gmail + YouTube sign-in door — token at call time only, NOT verified-live
 ├── 📬 channels.py                # Gmail / YouTube / iPhone channels + 5 extra gates
 ├── 🚧 gates.py                   # 16 HOLD gates (merged from WiFiAuditX)
 ├── 🎬 google_flow.py             # 4 Google Flows, plan-only
@@ -444,7 +466,7 @@ Network-SnifferX/ 📡
 ├── 🖼️ assets/
 │   └── cover.png                 # 2736×912 cover (binary — uploaded separately)
 └── 🧪 tests/
-    └── test_network_snifferx.py  # pytest, 8 tests
+    └── test_network_snifferx.py  # pytest, 9 tests
 ```
 
 ## 🔒 HOLD gates — 21 🛑
@@ -462,7 +484,7 @@ Network-SnifferX/ 📡
 
 ```bash
 docker build -t network-snifferx .
-docker run --rm network-snifferx   # runs the 20 self-checks ✅
+docker run --rm network-snifferx   # runs the 21 self-checks ✅
 ```
 
 ---

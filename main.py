@@ -9,7 +9,7 @@ RF ceilings), and lets Gemini Pro Extended Thinking decide with a
 tighten-only Muse advisor. Pure stdlib, live_calls=0: live capture,
 live scanning and live connections are HOLD-gated.
 
-Modes: 20 features (features.MODES) + check.
+Modes: 21 features (features.MODES) + check.
 """
 from __future__ import annotations
 
@@ -106,8 +106,15 @@ def run_checks():
     total_gates = len(G.HOLD_GATES) + len(CH.HOLD_GATES_EXTRA)
     t("HOLD gates: 21 total (16 WiFiAuditX + 5 channel/home/scan)",
       total_gates == 21)
-    t("20 feature modes registered",
-      len(F.MODES) == 20 and all(m in F.DISPATCH for m in F.MODES))
+    from internet_door import door_status, sign_in_check
+    ds = door_status()
+    t("Internet door: Gmail+YouTube sign-in, token never stored, OFF w/o token",
+      ds["providers"] == ["gmail", "youtube"]
+      and ds["token_stored"] is False and ds["verified_live"] is False
+      and sign_in_check("gmail")["live_calls"] == 0
+      and sign_in_check("youtube")["connected"] is False)
+    t("21 feature modes registered",
+      len(F.MODES) == 21 and all(m in F.DISPATCH for m in F.MODES))
     passed = sum(1 for _, ok_ in checks if ok_)
     print(f"CHECKS {passed}/{len(checks)}")
     return 0 if passed == len(checks) else 1
